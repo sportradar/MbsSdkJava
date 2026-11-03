@@ -11,6 +11,8 @@ public class BetContext {
     private OddsChange oddsChange;
     @JsonProperty("payoutCap")
     private Payout[] payoutCap;
+    @JsonProperty("shareId")
+    private String shareId;
 
     public static Builder newBuilder() {
         return new Builder();
@@ -22,6 +24,14 @@ public class BetContext {
 
     public void setOddsChange(OddsChange value) {
         this.oddsChange = value;
+    }
+
+    public String getShareId() {
+        return this.shareId;
+    }
+
+    public void setShareId(String value) {
+        this.shareId = value;
     }
 
     public Payout[] getPayoutCap() {
@@ -45,6 +55,11 @@ public class BetContext {
 
         public Builder setOddsChange(OddsChange value) {
             this.instance.setOddsChange(value);
+            return this;
+        }
+
+        public Builder setShareId(String value) {
+            this.instance.setShareId(value);
             return this;
         }
 

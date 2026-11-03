@@ -104,6 +104,19 @@ public interface TicketProtocol {
     }
 
     /**
+     * Sends a cashout inform ack request synchronously and returns the corresponding response.
+     *
+     * @param request a {@link CashoutInformAckRequest} to be sent
+     * @return a {@link CashoutInformAckResponse} received
+     * @throws ExecutionException   if the execution of the request encounters an exception wrapping the cause exception
+     * @throws InterruptedException if the execution of the request is interrupted
+     */
+    default CashoutInformAckResponse sendCashoutInformAck(CashoutInformAckRequest request)
+            throws ExecutionException, InterruptedException {
+        return this.sendCashoutInformAckAsync(request).get();
+    }
+
+    /**
      * Sends a cashout build request synchronously and returns the corresponding response.
      *
      * @param request a {@link CashoutBuildRequest} to be sent
@@ -182,6 +195,45 @@ public interface TicketProtocol {
     }
 
     /**
+     * Sends a cashout placement ack request synchronously and returns the corresponding response.
+     *
+     * @param request the cashout placement ack request to be sent
+     * @return the cashout placement ack response received
+     * @throws ExecutionException   if the execution of the request encounters an exception wrapping the cause exception
+     * @throws InterruptedException if the execution of the request is interrupted
+     */
+    default CashoutPlacementAckResponse sendCashoutPlacementAck(CashoutPlacementAckRequest request)
+            throws ExecutionException, InterruptedException {
+        return this.sendCashoutPlacementAckAsync(request).get();
+    }
+
+    /**
+     * Sends an auto cashout request synchronously and returns the corresponding response.
+     *
+     * @param request the auto cashout request to be sent
+     * @return the auto cashout response received
+     * @throws ExecutionException   if the execution of the request encounters an exception wrapping the cause exception
+     * @throws InterruptedException if the execution of the request is interrupted
+     */
+    default AutoCashoutResponse sendAutoCashout(AutoCashoutRequest request)
+        throws ExecutionException, InterruptedException {
+      return this.sendAutoCashoutAsync(request).get();
+    }
+
+    /**
+     * Sends an auto cashout request synchronously and returns the corresponding response.
+     *
+     * @param request the auto cashout cancel request to be sent
+     * @return the auto cashout cancel response received
+     * @throws ExecutionException   if the execution of the request encounters an exception wrapping the cause exception
+     * @throws InterruptedException if the execution of the request is interrupted
+     */
+    default AutoCashoutCancelResponse sendAutoCashoutCancel(AutoCashoutCancelRequest request)
+        throws ExecutionException, InterruptedException {
+      return this.sendAutoCashoutCancelAsync(request).get();
+    }
+
+    /**
      * Sends a ticket request asynchronously and returns a CompletableFuture representing the response.
      *
      * @param request the ticket request to be sent
@@ -238,12 +290,41 @@ public interface TicketProtocol {
     CompletableFuture<CashoutInformResponse> sendCashoutInformAsync(CashoutInformRequest request);
 
     /**
+     * Sends a {@link CashoutInformAckRequest} asynchronously and returns a {@link CompletableFuture} of {@link CashoutInformAckResponse}.
+     *
+     * @param request the cashout inform request to be sent
+     * @return a CompletableFuture of CashoutInformAckResponse
+     */
+    CompletableFuture<CashoutInformAckResponse> sendCashoutInformAckAsync(CashoutInformAckRequest request);
+
+    /**
      * Sends a {@link CashoutBuildRequest} asynchronously and returns a {@link CompletableFuture} of {@link CashoutBuildResponse}.
      *
      * @param request the cashout build request to be sent
      * @return a CompletableFuture of CashoutBuildResponse
      */
     CompletableFuture<CashoutBuildResponse> sendCashoutBuildAsync(CashoutBuildRequest request);
+
+    /**
+     * Sends a cashout build subscription request synchronously and returns the corresponding response.
+     *
+     * @param request a {@link CashoutBuildSubscriptionRequest} to be sent
+     * @return a {@link CashoutBuildSubscriptionResponse} received
+     * @throws ExecutionException   if the execution of the request encounters an exception wrapping the cause exception
+     * @throws InterruptedException if the execution of the request is interrupted
+     */
+    default CashoutBuildSubscriptionResponse sendCashoutBuildSubscription(CashoutBuildSubscriptionRequest request)
+            throws ExecutionException, InterruptedException {
+        return this.sendCashoutBuildSubscriptionAsync(request).get();
+    }
+
+    /**
+     * Sends a {@link CashoutBuildSubscriptionRequest} asynchronously and returns a {@link CompletableFuture} of {@link CashoutBuildSubscriptionResponse}.
+     *
+     * @param request the cashout build subscription request to be sent
+     * @return a CompletableFuture of CashoutBuildSubscriptionResponse
+     */
+    CompletableFuture<CashoutBuildSubscriptionResponse> sendCashoutBuildSubscriptionAsync(CashoutBuildSubscriptionRequest request);
 
     /**
      * Sends a cashout acknowledgment request asynchronously and returns a CompletableFuture representing the response.
@@ -286,10 +367,42 @@ public interface TicketProtocol {
     CompletableFuture<CashoutPlacementResponse> sendCashoutPlacementAsync(CashoutPlacementRequest request) throws ExecutionException, InterruptedException;
 
     /**
+     * Sends a cashout placement ack request asynchronously and returns a CompletableFuture representing the response.
+     *
+     * @param request the cashout placement ack request to be sent
+     * @return a CompletableFuture representing the cashout placement ack response
+     */
+    CompletableFuture<CashoutPlacementAckResponse> sendCashoutPlacementAckAsync(CashoutPlacementAckRequest request) throws ExecutionException, InterruptedException;
+
+    /**
      * Sends a payout modifier settlement request asynchronously and returns a CompletableFuture representing the response.
      *
      * @param request the payout modifier settlement request to be sent
      * @return a CompletableFuture representing the payout modifier settlement response
      */
     CompletableFuture<PayoutModifierSettlementResponse>  sendPayoutModifierSettlementAsync(PayoutModifierSettlementRequest request) throws ExecutionException, InterruptedException;
+
+    /**
+     * Sends a manual review request asynchronously and returns a CompletableFuture representing the response.
+     *
+     * @param request the manual review request to be sent
+     * @return a CompletableFuture representing the manual review response
+     */
+    CompletableFuture<ManualReviewResponse> sendManualReviewAsync(ManualReviewRequest request) throws ExecutionException, InterruptedException;
+
+    /**
+     * Sends an auto cashout request asynchronously and returns a CompletableFuture representing the response.
+     *
+     * @param request the auto cashout request request to be sent
+     * @return a CompletableFuture representing the auto cashout response
+     */
+    CompletableFuture<AutoCashoutResponse> sendAutoCashoutAsync(AutoCashoutRequest request) throws ExecutionException, InterruptedException;
+
+    /**
+     * Sends an auto cashout cancel request asynchronously and returns a CompletableFuture representing the response.
+     *
+     * @param request the auto cashout cancel request request to be sent
+     * @return a CompletableFuture representing the auto cashout cancel response
+     */
+    CompletableFuture<AutoCashoutCancelResponse> sendAutoCashoutCancelAsync(AutoCashoutCancelRequest request) throws ExecutionException, InterruptedException;
 }

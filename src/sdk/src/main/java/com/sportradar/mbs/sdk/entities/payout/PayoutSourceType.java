@@ -16,8 +16,8 @@ public enum PayoutSourceType {
     CASH("cash"),
     CASHOUT("cashout"),
     FREE_CASH("free-cash"),
-    MANUAL_CASHOUT("manual-cancel"),
-    MANUAL_CANCEL("manual-cashout"),
+    MANUAL_CASHOUT("manual-cashout"),
+    MANUAL_CANCEL("manual-cancel"),
     BONUS("bonus"),
     PAYOUT_MODIFIER("payout-modifier");
 

@@ -16,6 +16,8 @@ public class LtdSuggestions {
     private Integer appliedLtd;
     @JsonProperty("liveSelectionLtdOffset")
     private Integer liveSelectionLtdOffset;
+    @JsonProperty("marketLtdOffset")
+    private Integer marketLtdOffset;
 
     public static Builder newBuilder() {
         return new Builder();
@@ -69,6 +71,14 @@ public class LtdSuggestions {
         this.liveSelectionLtdOffset = value;
     }
 
+    public Integer getMarketLtdOffset() {
+        return this.marketLtdOffset;
+    }
+
+    public void setMarketLtdOffset(Integer value) {
+        this.marketLtdOffset = value;
+    }
+
     public static class Builder {
 
         private final LtdSuggestions instance = new LtdSuggestions();
@@ -107,6 +117,11 @@ public class LtdSuggestions {
 
         public Builder setLiveSelectionLtdOffset(Integer value) {
             this.instance.setLiveSelectionLtdOffset(value);
+            return this;
+        }
+
+        public Builder setMarketLtdOffset(Integer value) {
+            this.instance.setMarketLtdOffset(value);
             return this;
         }
     }

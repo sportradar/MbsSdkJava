@@ -2,9 +2,12 @@ package com.sportradar.mbs.sdk.entities.response;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.sportradar.mbs.sdk.entities.common.AcceptanceStatus;
+import com.sportradar.mbs.sdk.entities.common.CashoutChanges;
 
 public class CashoutPlacementResponse extends ContentResponse {
 
+    @JsonProperty("cashoutChanges")
+    private CashoutChanges cashoutChanges;
     @JsonProperty("code")
     private int code;
     @JsonProperty("signature")
@@ -20,6 +23,14 @@ public class CashoutPlacementResponse extends ContentResponse {
 
     public static Builder newBuilder() {
         return new Builder();
+    }
+
+    public CashoutChanges getCashoutChanges() {
+        return this.cashoutChanges;
+    }
+
+    public void setCashoutChanges(CashoutChanges value) {
+        this.cashoutChanges = value;
     }
 
     public int getCode() {
@@ -79,6 +90,11 @@ public class CashoutPlacementResponse extends ContentResponse {
 
         public CashoutPlacementResponse build() {
             return this.instance;
+        }
+
+        public Builder setCashoutChanges(CashoutChanges value) {
+            this.instance.setCashoutChanges(value);
+            return this;
         }
 
         public Builder setCode(int value) {

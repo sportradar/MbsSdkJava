@@ -3,23 +3,32 @@
     <parent>
         <groupId>com.sportradar.mbs.sdk</groupId>
         <artifactId>mbs-sdk-parent</artifactId>
-        <version>1.0.1-SNAPSHOT</version>
+        <version>1.0.4</version>
     </parent>
     <name>MBS SDK</name>
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>mbs-sdk</artifactId>
 
+    <properties>
+        <sonar.coverage.jacoco.xmlReportPaths>${project.basedir}/../sdk-test/target/site/jacoco-aggregate/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
+        <sonar.cpd.exclusions>
+            **/com/sportradar/mbs/sdk/entities/**/*.java
+        </sonar.cpd.exclusions>
+        <sonar.coverage.exclusions>
+            **/com/sportradar/mbs/sdk/entities/common/LtdSuggestions.java,
+            **/com/sportradar/mbs/sdk/entities/common/TicketBuildReplySelectionDetail.java
+        </sonar.coverage.exclusions>
+    </properties>
     <dependencies>
         <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-databind</artifactId>
-            <version>2.16.1</version>
+          <groupId>com.fasterxml.jackson.core</groupId>
+          <artifactId>jackson-databind</artifactId>
         </dependency>
         <dependency>
             <groupId>org.java-websocket</groupId>
             <artifactId>Java-WebSocket</artifactId>
-            <version>1.5.5</version>
+            <version>${java-websocket.version}</version>
         </dependency>
     </dependencies>
 </project>

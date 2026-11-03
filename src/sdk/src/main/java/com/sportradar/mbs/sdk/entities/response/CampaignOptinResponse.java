@@ -1,6 +1,7 @@
 package com.sportradar.mbs.sdk.entities.response;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.sportradar.mbs.sdk.entities.common.CampaignMetadata;
 
 public class CampaignOptinResponse extends ContentResponse {
 
@@ -8,6 +9,8 @@ public class CampaignOptinResponse extends ContentResponse {
     private int code;
     @JsonProperty("signature")
     private String signature;
+    @JsonProperty("campaignMetadata")
+    private CampaignMetadata campaignMetadata;
     @JsonProperty("message")
     private String message;
 
@@ -29,6 +32,14 @@ public class CampaignOptinResponse extends ContentResponse {
 
     public void setSignature(String value) {
         this.signature = value;
+    }
+
+    public CampaignMetadata getCampaignMetadata() {
+        return this.campaignMetadata;
+    }
+
+    public void setCampaignMetadata(CampaignMetadata value) {
+        this.campaignMetadata = value;
     }
 
     public String getMessage() {
@@ -57,6 +68,11 @@ public class CampaignOptinResponse extends ContentResponse {
 
         public Builder setSignature(String value) {
             this.instance.setSignature(value);
+            return this;
+        }
+
+        public Builder setCampaignMetadata(CampaignMetadata value) {
+            this.instance.setCampaignMetadata(value);
             return this;
         }
 

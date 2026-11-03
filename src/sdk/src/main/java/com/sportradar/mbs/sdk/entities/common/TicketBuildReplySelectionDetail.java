@@ -25,6 +25,8 @@ public class TicketBuildReplySelectionDetail {
     private Integer appliedEventRating;
     @JsonProperty("suggestedEventRating")
     private Integer suggestedEventRating;
+    @JsonProperty("marketLtdOffset")
+    private Integer marketLtdOffset;
 
     public static Builder newBuilder() {
         return new Builder();
@@ -94,6 +96,14 @@ public class TicketBuildReplySelectionDetail {
         this.suggestedEventRating = value;
     }
 
+    public Integer getMarketLtdOffset() {
+        return this.marketLtdOffset;
+    }
+
+    public void setMarketLtdOffset(Integer value) {
+        this.marketLtdOffset = value;
+    }
+
     public static class Builder {
 
         private final TicketBuildReplySelectionDetail instance = new TicketBuildReplySelectionDetail();
@@ -142,6 +152,11 @@ public class TicketBuildReplySelectionDetail {
 
         public Builder setSuggestedEventRating(Integer value) {
             this.instance.setSuggestedEventRating(value);
+            return this;
+        }
+
+        public Builder setMarketLtdOffset(Integer value) {
+            this.instance.setMarketLtdOffset(value);
             return this;
         }
     }

@@ -8,6 +8,8 @@ import com.sportradar.mbs.sdk.entities.common.PaymentGateway;
 
 public class DepositInformRequest extends ContentRequest {
 
+    @JsonProperty("traceId")
+    private String traceId;
     @JsonProperty("walletId")
     private String walletId;
     @JsonProperty("depositId")
@@ -27,6 +29,14 @@ public class DepositInformRequest extends ContentRequest {
 
     public static Builder newBuilder() {
         return new Builder();
+    }
+
+    public String getTraceId() {
+        return this.traceId;
+    }
+
+    public void setTraceId(String value) {
+        this.traceId = value;
     }
 
     public String getWalletId() {
@@ -102,6 +112,11 @@ public class DepositInformRequest extends ContentRequest {
 
         public DepositInformRequest build() {
             return this.instance;
+        }
+
+        public Builder setTraceId(String value) {
+            this.instance.setTraceId(value);
+            return this;
         }
 
         public Builder setWalletId(String value) {

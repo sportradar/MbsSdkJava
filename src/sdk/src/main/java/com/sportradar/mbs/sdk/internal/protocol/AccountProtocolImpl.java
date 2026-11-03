@@ -1,13 +1,19 @@
 package com.sportradar.mbs.sdk.internal.protocol;
 
+import com.sportradar.mbs.sdk.entities.request.AccountDetailsInformRequest;
 import com.sportradar.mbs.sdk.entities.request.AccountInterventionInformRequest;
 import com.sportradar.mbs.sdk.entities.request.AccountLimitInformRequest;
 import com.sportradar.mbs.sdk.entities.request.AccountLimitReachedInformRequest;
 import com.sportradar.mbs.sdk.entities.request.AccountStatusInformRequest;
+import com.sportradar.mbs.sdk.entities.request.LoginInformRequest;
+import com.sportradar.mbs.sdk.entities.request.RegistrationInformRequest;
+import com.sportradar.mbs.sdk.entities.response.AccountDetailsInformResponse;
 import com.sportradar.mbs.sdk.entities.response.AccountInterventionInformResponse;
 import com.sportradar.mbs.sdk.entities.response.AccountLimitInformResponse;
 import com.sportradar.mbs.sdk.entities.response.AccountLimitReachedInformResponse;
 import com.sportradar.mbs.sdk.entities.response.AccountStatusInformResponse;
+import com.sportradar.mbs.sdk.entities.response.LoginInformResponse;
+import com.sportradar.mbs.sdk.entities.response.RegistrationInformResponse;
 import com.sportradar.mbs.sdk.protocol.AccountProtocol;
 
 import java.util.concurrent.CompletableFuture;
@@ -83,5 +89,42 @@ public class AccountProtocolImpl implements AccountProtocol {
     public CompletableFuture<AccountInterventionInformResponse> sendInterventionInformAsync(
             AccountInterventionInformRequest request) {
         return engine.execute(this.operatorId, "account-intervention-inform", request, AccountInterventionInformResponse.class);
+    }
+
+    /**
+     * Sends a login inform request asynchronously.
+     *
+     * @param request The request object containing login details.
+     * @return A CompletableFuture representing the login inform response.
+     */
+    @Override
+    public CompletableFuture<LoginInformResponse> sendLoginInformAsync(LoginInformRequest request) {
+        return engine.execute(this.operatorId, "login-inform", request, LoginInformResponse.class);
+    }
+
+    /**
+     * Sends an account details inform request asynchronously.
+     *
+     * @param request The request object containing account details.
+     * @return A CompletableFuture representing the account details inform response.
+     */
+    @Override
+    public CompletableFuture<AccountDetailsInformResponse> sendAccountDetailsInformAsync(
+            AccountDetailsInformRequest request) {
+        return engine.execute(this.operatorId, "account-details-inform", request,
+                AccountDetailsInformResponse.class);
+    }
+
+    /**
+     * Sends a registration inform request asynchronously.
+     *
+     * @param request The request object containing registration details.
+     * @return A CompletableFuture representing the registration inform response.
+     */
+    @Override
+    public CompletableFuture<RegistrationInformResponse> sendRegistrationInformAsync(
+            RegistrationInformRequest request) {
+        return engine.execute(this.operatorId, "registration-inform", request,
+                RegistrationInformResponse.class);
     }
 }

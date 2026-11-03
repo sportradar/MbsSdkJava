@@ -7,6 +7,10 @@ import java.util.List;
 
 public class CashoutBuildResponse extends ContentResponse {
 
+    @JsonProperty("cashoutAvailable")
+    private Boolean cashoutAvailable;
+    @JsonProperty("cashoutChanges")
+    private CashoutChanges cashoutChanges;
     @JsonProperty("code")
     private int code;
     @JsonProperty("channelSuggestions")
@@ -34,6 +38,22 @@ public class CashoutBuildResponse extends ContentResponse {
 
     public static Builder newBuilder() {
         return new Builder();
+    }
+
+    public Boolean getCashoutAvailable() {
+        return this.cashoutAvailable;
+    }
+
+    public void setCashoutAvailable(Boolean value) {
+        this.cashoutAvailable = value;
+    }
+
+    public CashoutChanges getCashoutChanges() {
+        return this.cashoutChanges;
+    }
+
+    public void setCashoutChanges(CashoutChanges value) {
+        this.cashoutChanges = value;
     }
 
     public int getCode() {
@@ -141,6 +161,16 @@ public class CashoutBuildResponse extends ContentResponse {
 
         public CashoutBuildResponse build() {
             return this.instance;
+        }
+
+        public Builder setCashoutAvailable(Boolean value) {
+            this.instance.setCashoutAvailable(value);
+            return this;
+        }
+
+        public Builder setCashoutChanges(CashoutChanges value) {
+            this.instance.setCashoutChanges(value);
+            return this;
         }
 
         public Builder setCode(int value) {

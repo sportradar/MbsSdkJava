@@ -1,7 +1,11 @@
 package com.sportradar.mbs.sdk.entities.response;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.sportradar.mbs.sdk.entities.common.*;
+import com.sportradar.mbs.sdk.entities.common.ChannelSuggestions;
+import com.sportradar.mbs.sdk.entities.common.EndCustomerSuggestions;
+import com.sportradar.mbs.sdk.entities.common.ExchangeRate;
+import com.sportradar.mbs.sdk.entities.common.LtdSuggestions;
+import com.sportradar.mbs.sdk.entities.common.TicketBuildReplyBetDetail;
 
 import java.util.List;
 

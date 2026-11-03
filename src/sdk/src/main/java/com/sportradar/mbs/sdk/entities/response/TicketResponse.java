@@ -19,6 +19,8 @@ public class TicketResponse extends ContentResponse {
     private BetDetail[] betDetails;
     @JsonProperty("message")
     private String message;
+    @JsonProperty("pendingManualBetReview")
+    private Boolean pendingManualBetReview;
     @JsonProperty("ticketId")
     private String ticketId;
     @JsonProperty("status")
@@ -66,6 +68,14 @@ public class TicketResponse extends ContentResponse {
 
     public void setMessage(String value) {
         this.message = value;
+    }
+
+    public Boolean getPendingManualBetReview() {
+        return this.pendingManualBetReview;
+    }
+
+    public void setPendingManualBetReview(Boolean value) {
+        this.pendingManualBetReview = value;
     }
 
     public String getTicketId() {
@@ -127,6 +137,11 @@ public class TicketResponse extends ContentResponse {
 
         public Builder setMessage(String value) {
             this.instance.setMessage(value);
+            return this;
+        }
+
+        public Builder setPendingManualBetReview(Boolean value) {
+            this.instance.setPendingManualBetReview(value);
             return this;
         }
 

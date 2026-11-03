@@ -6,7 +6,12 @@ import com.sportradar.mbs.sdk.internal.config.ImmutableConfig;
 import com.sportradar.mbs.sdk.internal.protocol.ProtocolEngine;
 import com.sportradar.mbs.sdk.internal.protocol.ProtocolProviderImpl;
 import com.sportradar.mbs.sdk.internal.utils.ExcSuppress;
-import com.sportradar.mbs.sdk.protocol.*;
+import com.sportradar.mbs.sdk.protocol.AccountProtocol;
+import com.sportradar.mbs.sdk.protocol.BalanceProtocol;
+import com.sportradar.mbs.sdk.protocol.CampaignProtocol;
+import com.sportradar.mbs.sdk.protocol.GamingProtocol;
+import com.sportradar.mbs.sdk.protocol.ProtocolProvider;
+import com.sportradar.mbs.sdk.protocol.TicketProtocol;
 
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -80,6 +85,16 @@ public class MbsSdk implements ProtocolProvider, AutoCloseable {
     @Override
     public GamingProtocol getGamingProtocol() {
         return this.defaultProtocolProvider.getGamingProtocol();
+    }
+
+    /**
+     * Gets the campaign protocol for interacting with the MBS server.
+     *
+     * @return The campaign protocol.
+     */
+    @Override
+    public CampaignProtocol getCampaignProtocol() {
+        return this.defaultProtocolProvider.getCampaignProtocol();
     }
 
     /**

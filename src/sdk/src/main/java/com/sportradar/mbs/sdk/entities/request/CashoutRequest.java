@@ -1,12 +1,15 @@
 package com.sportradar.mbs.sdk.entities.request;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.sportradar.mbs.sdk.entities.cashout.CashoutContext;
 import com.sportradar.mbs.sdk.entities.cashout.CashoutDetails;
 
 public class CashoutRequest extends ContentRequest {
 
     @JsonProperty("cashoutId")
     private String cashoutId;
+    @JsonProperty("context")
+    private CashoutContext context;
     @JsonProperty("details")
     private CashoutDetails details;
 
@@ -20,6 +23,14 @@ public class CashoutRequest extends ContentRequest {
 
     public void setCashoutId(String value) {
         this.cashoutId = value;
+    }
+
+    public CashoutContext getContext() {
+        return this.context;
+    }
+
+    public void setContext(CashoutContext value) {
+        this.context = value;
     }
 
     public CashoutDetails getDetails() {
@@ -43,6 +54,11 @@ public class CashoutRequest extends ContentRequest {
 
         public Builder setCashoutId(String value) {
             this.instance.setCashoutId(value);
+            return this;
+        }
+
+        public Builder setContext(CashoutContext value) {
+            this.instance.setContext(value);
             return this;
         }
 

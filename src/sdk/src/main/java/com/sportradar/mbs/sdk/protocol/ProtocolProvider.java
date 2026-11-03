@@ -9,4 +9,6 @@ public interface ProtocolProvider {
     BalanceProtocol getBalanceProtocol();
 
     GamingProtocol getGamingProtocol();
+
+    CampaignProtocol getCampaignProtocol();
 }

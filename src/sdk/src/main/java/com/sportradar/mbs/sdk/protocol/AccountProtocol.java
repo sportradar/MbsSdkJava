@@ -1,13 +1,19 @@
 package com.sportradar.mbs.sdk.protocol;
 
+import com.sportradar.mbs.sdk.entities.request.AccountDetailsInformRequest;
 import com.sportradar.mbs.sdk.entities.request.AccountInterventionInformRequest;
 import com.sportradar.mbs.sdk.entities.request.AccountLimitInformRequest;
 import com.sportradar.mbs.sdk.entities.request.AccountLimitReachedInformRequest;
 import com.sportradar.mbs.sdk.entities.request.AccountStatusInformRequest;
+import com.sportradar.mbs.sdk.entities.request.LoginInformRequest;
+import com.sportradar.mbs.sdk.entities.request.RegistrationInformRequest;
+import com.sportradar.mbs.sdk.entities.response.AccountDetailsInformResponse;
 import com.sportradar.mbs.sdk.entities.response.AccountInterventionInformResponse;
 import com.sportradar.mbs.sdk.entities.response.AccountLimitInformResponse;
 import com.sportradar.mbs.sdk.entities.response.AccountLimitReachedInformResponse;
 import com.sportradar.mbs.sdk.entities.response.AccountStatusInformResponse;
+import com.sportradar.mbs.sdk.entities.response.LoginInformResponse;
+import com.sportradar.mbs.sdk.entities.response.RegistrationInformResponse;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
@@ -71,6 +77,45 @@ public interface AccountProtocol {
     }
 
     /**
+     * Sends a login inform request synchronously.
+     *
+     * @param request The request object containing login details.
+     * @return The login inform response.
+     * @throws ExecutionException   If the computation threw an exception.
+     * @throws InterruptedException If the current thread was interrupted while waiting.
+     */
+    default LoginInformResponse sendLoginInform(LoginInformRequest request)
+            throws ExecutionException, InterruptedException {
+        return this.sendLoginInformAsync(request).get();
+    }
+
+    /**
+     * Sends an account details inform request synchronously.
+     *
+     * @param request The request object containing account details.
+     * @return The account details inform response.
+     * @throws ExecutionException   If the computation threw an exception.
+     * @throws InterruptedException If the current thread was interrupted while waiting.
+     */
+    default AccountDetailsInformResponse sendAccountDetailsInform(AccountDetailsInformRequest request)
+            throws ExecutionException, InterruptedException {
+        return this.sendAccountDetailsInformAsync(request).get();
+    }
+
+    /**
+     * Sends a registration inform request synchronously.
+     *
+     * @param request The request object containing registration details.
+     * @return The registration inform response.
+     * @throws ExecutionException   If the computation threw an exception.
+     * @throws InterruptedException If the current thread was interrupted while waiting.
+     */
+    default RegistrationInformResponse sendRegistrationInform(RegistrationInformRequest request)
+            throws ExecutionException, InterruptedException {
+        return this.sendRegistrationInformAsync(request).get();
+    }
+
+    /**
      * Sends an account status inform request asynchronously.
      *
      * @param request The request object containing account details.
@@ -105,4 +150,30 @@ public interface AccountProtocol {
      */
     CompletableFuture<AccountInterventionInformResponse> sendInterventionInformAsync(
             AccountInterventionInformRequest request);
+
+    /**
+     * Sends a login inform request asynchronously.
+     *
+     * @param request The request object containing login details.
+     * @return A CompletableFuture representing the login inform response.
+     */
+    CompletableFuture<LoginInformResponse> sendLoginInformAsync(LoginInformRequest request);
+
+    /**
+     * Sends an account details inform request asynchronously.
+     *
+     * @param request The request object containing account details.
+     * @return A CompletableFuture representing the account details inform response.
+     */
+    CompletableFuture<AccountDetailsInformResponse> sendAccountDetailsInformAsync(
+            AccountDetailsInformRequest request);
+
+    /**
+     * Sends a registration inform request asynchronously.
+     *
+     * @param request The request object containing registration details.
+     * @return A CompletableFuture representing the registration inform response.
+     */
+    CompletableFuture<RegistrationInformResponse> sendRegistrationInformAsync(
+            RegistrationInformRequest request);
 }

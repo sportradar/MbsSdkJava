@@ -5,6 +5,8 @@ import com.sportradar.mbs.sdk.entities.common.CashoutInformValidation;
 
 public class CashoutInformRequest extends ContentRequest {
 
+    @JsonProperty("suggestionSignature")
+    private String suggestionSignature;
     @JsonProperty("validation")
     private CashoutInformValidation validation;
     @JsonProperty("cashout")
@@ -12,6 +14,14 @@ public class CashoutInformRequest extends ContentRequest {
 
     public static Builder newBuilder() {
         return new Builder();
+    }
+
+    public String getSuggestionSignature() {
+        return this.suggestionSignature;
+    }
+
+    public void setSuggestionSignature(String value) {
+        this.suggestionSignature = value;
     }
 
     public CashoutInformValidation getValidation() {
@@ -39,6 +49,11 @@ public class CashoutInformRequest extends ContentRequest {
 
         public CashoutInformRequest build() {
             return this.instance;
+        }
+
+        public Builder setSuggestionSignature(String value) {
+            this.instance.setSuggestionSignature(value);
+            return this;
         }
 
         public Builder setValidation(CashoutInformValidation value) {

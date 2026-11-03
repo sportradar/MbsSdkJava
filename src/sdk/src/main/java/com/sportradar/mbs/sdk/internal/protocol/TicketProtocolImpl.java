@@ -55,8 +55,18 @@ class TicketProtocolImpl implements TicketProtocol {
     }
 
     @Override
+    public CompletableFuture<CashoutInformAckResponse> sendCashoutInformAckAsync(final CashoutInformAckRequest request) {
+        return engine.execute(this.operatorId, "cashout-inform-ack", request, CashoutInformAckResponse.class);
+    }
+
+    @Override
     public CompletableFuture<CashoutBuildResponse> sendCashoutBuildAsync(final CashoutBuildRequest request) {
         return engine.execute(this.operatorId, "cashout-build", request, CashoutBuildResponse.class);
+    }
+
+    @Override
+    public CompletableFuture<CashoutBuildSubscriptionResponse> sendCashoutBuildSubscriptionAsync(final CashoutBuildSubscriptionRequest request) {
+        return engine.execute(this.operatorId, "cashout-build-subscription", request, CashoutBuildSubscriptionResponse.class);
     }
 
     @Override
@@ -85,7 +95,26 @@ class TicketProtocolImpl implements TicketProtocol {
     }
 
     @Override
+    public CompletableFuture<CashoutPlacementAckResponse> sendCashoutPlacementAckAsync(CashoutPlacementAckRequest request) {
+        return engine.execute(this.operatorId, "cashout-placement-ack", request, CashoutPlacementAckResponse.class);
+    }
+
+    @Override
     public CompletableFuture<PayoutModifierSettlementResponse> sendPayoutModifierSettlementAsync(PayoutModifierSettlementRequest request) {
         return engine.execute(this.operatorId, "payout-modifier-settlement", request, PayoutModifierSettlementResponse.class);
+    }
+
+    @Override
+    public CompletableFuture<ManualReviewResponse> sendManualReviewAsync(ManualReviewRequest request) {
+      return engine.execute(this.operatorId, "manual-review", request, ManualReviewResponse.class);
+    }
+
+    public CompletableFuture<AutoCashoutResponse> sendAutoCashoutAsync(AutoCashoutRequest request) {
+      return engine.execute(this.operatorId, "auto-cashout", request, AutoCashoutResponse.class);
+    }
+
+    @Override
+    public CompletableFuture<AutoCashoutCancelResponse> sendAutoCashoutCancelAsync(AutoCashoutCancelRequest request) {
+      return engine.execute(this.operatorId, "auto-cashout-cancel", request, AutoCashoutCancelResponse.class);
     }
 }

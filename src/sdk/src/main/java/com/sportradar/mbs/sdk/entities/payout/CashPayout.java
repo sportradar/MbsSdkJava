@@ -1,6 +1,7 @@
 package com.sportradar.mbs.sdk.entities.payout;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.sportradar.mbs.sdk.entities.stake.StakeType;
 
 import java.math.BigDecimal;
 
@@ -14,6 +15,8 @@ public class CashPayout extends Payout {
     private String currency;
     @JsonProperty("source")
     private PayoutSourceType source;
+    @JsonProperty("stakeOrigin")
+    private StakeType stakeOrigin;
 
     public static Builder newBuilder() {
         return new Builder();
@@ -51,6 +54,14 @@ public class CashPayout extends Payout {
         this.source = value;
     }
 
+    public StakeType getStakeOrigin() {
+        return this.stakeOrigin;
+    }
+
+    public void setStakeOrigin(StakeType value) {
+        this.stakeOrigin = value;
+    }
+
     public static class Builder {
 
         private final CashPayout instance = new CashPayout();
@@ -79,6 +90,11 @@ public class CashPayout extends Payout {
 
         public Builder setSource(PayoutSourceType value) {
             this.instance.setSource(value);
+            return this;
+        }
+
+        public Builder setStakeOrigin(StakeType value) {
+            this.instance.setStakeOrigin(value);
             return this;
         }
     }

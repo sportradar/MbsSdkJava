@@ -6,10 +6,8 @@ import com.sportradar.mbs.sdk.entities.autocashout.AutoCashoutDetails;
 public class AutoCashoutRequest extends ContentRequest {
 
     @JsonProperty("autoCashoutId")
-
     private String autoCashoutId;
-    @JsonProperty("detaidsls")
-
+    @JsonProperty("details")
     private AutoCashoutDetails details;
 
     public static Builder newBuilder() {
