@@ -15,6 +15,8 @@ public class UfCustomBetSelection extends Selection {
     private Boolean harmOddsApplied;
     @JsonProperty("useHarmOdds")
     private boolean useHarmOdds;
+    @JsonProperty("prebuiltId")
+    private String prebuiltId;
 
     public static Builder newBuilder() {
         return new Builder();
@@ -52,6 +54,14 @@ public class UfCustomBetSelection extends Selection {
         this.useHarmOdds = value;
     }
 
+    public String getPrebuiltId() {
+        return this.prebuiltId;
+    }
+
+    public void setPrebuiltId(String value) {
+        this.prebuiltId = value;
+    }
+
     public static class Builder {
 
         private final UfCustomBetSelection instance = new UfCustomBetSelection();
@@ -85,6 +95,11 @@ public class UfCustomBetSelection extends Selection {
 
         public Builder setUseHarmOdds(boolean value) {
             this.instance.setUseHarmOdds(value);
+            return this;
+        }
+
+        public Builder setPrebuiltId(String value) {
+            this.instance.setPrebuiltId(value);
             return this;
         }
     }

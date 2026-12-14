@@ -2,6 +2,7 @@
 ----------------
 Mbs SDK is a client library that enables easier integration with the Mbs web interface. SDK provides entities (messages sent to and recevived from the server) as well as websocket connection handling.
 
+
 ### Installation
 SDK can be obtained from [maven repository](https://mvnrepository.com/artifact/com.sportradar.mbs.sdk/mbs-sdk).
 

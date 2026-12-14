@@ -9,12 +9,17 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
         property = "type")
 @JsonSubTypes({
         @JsonSubTypes.Type(value = AltStakeTicketRef.class, name = "alt-stake"),
+        @JsonSubTypes.Type(value = AltStakeManualTicketRef.class, name = "alt-stake-manual"),
         @JsonSubTypes.Type(value = ReofferTicketRef.class, name = "reoffer")
 })
 public abstract class TicketRef {
 
     public static AltStakeTicketRef.Builder newAltStakeTicketRefBuilder() {
         return AltStakeTicketRef.newBuilder();
+    }
+
+    public static AltStakeManualTicketRef.Builder newAltStakeManualTicketRefBuilder() {
+        return AltStakeManualTicketRef.newBuilder();
     }
 
     public static ReofferTicketRef.Builder newReofferTicketRefBuilder() {
